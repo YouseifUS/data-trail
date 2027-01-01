@@ -22,7 +22,9 @@ Read `brief.md` and the source file for the stage:
 |---|---|---|
 | sql | `reports/sql-explore.md` | `/sql-explore` |
 | python | `reports/python-gaps.md` | `/python-gaps` |
-| dashboard | `reports/dashboard-plan.md` | `/dashboard-plan` |
+| dashboard | `reports/dashboard-plan-<tool>.md` | `/dashboard-plan` |
+
+There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). If more than one exists, ask which one this run is for.
 
 If a file is missing, ask the user: did they skip that step on purpose, or do they want to run its skill first?
 
@@ -42,7 +44,7 @@ Read the tickets that already exist in `tickets/<stage>/`. Do not overwrite, ren
 - **Remove rows only when the evidence proves that they are wrong, or the user decided it.** If the source says that the data cannot settle it, the ticket keeps the rows and marks them in a new column, even if the source suggests removing them. List removal as an alternative. This way, a user who does not notice the choice does not lose real data.
 - **In the sql stage, every table that the questions use needs a clean view with correct types,** even a table with no problems. Add a ticket for this if no other ticket covers it.
 - **In the dashboard stage,** the order is: data model, calculations, pages, then a check of the numbers against the reports.
-- **Use the standard places for files,** because `/run-tickets`, `/data-review` and `/data-report` look there: clean views, answers and export in `sql/`; one notebook per question in `notebooks/`, named with the ticket number, such as `notebooks/03-delivery-time-and-returns.ipynb`; the dashboard and its build script in `dashboard/`. Do not write a ticket for installing packages: `/run-tickets` does that.
+- **Use the standard places for files,** because `/run-tickets`, `/data-review` and `/data-report` look there: clean views, answers and export in `sql/`; one notebook per question in `notebooks/`, named with the ticket number, such as `notebooks/03-delivery-time-and-returns.ipynb`; each dashboard and its build script in `dashboard/<tool>/`. Every dashboard ticket names its tool folder, because `tickets/dashboard/` can hold tickets for more than one dashboard. Do not write a ticket for installing packages: `/run-tickets` does that.
 
 ### 2. Write the tickets
 

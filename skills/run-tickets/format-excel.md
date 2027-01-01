@@ -6,7 +6,7 @@ Use this guide only when the chosen tool is Excel.
 
 Official docs read on 2027-01-01: [XlsxWriter](https://xlsxwriter.readthedocs.io/working_with_tables.html), [XlsxWriter sparklines](https://xlsxwriter.readthedocs.io/working_with_sparklines.html), [XlsxWriter data validation](https://xlsxwriter.readthedocs.io/working_with_data_validation.html), [XlsxWriter conditional formatting](https://xlsxwriter.readthedocs.io/working_with_conditional_formatting.html), [XlsxWriter charts](https://xlsxwriter.readthedocs.io/working_with_charts.html), and [openpyxl](https://openpyxl.readthedocs.io/en/stable/).
 
-- **XlsxWriter** creates new `.xlsx` files only. It supports charts, Excel tables (`add_table`), data validation, conditional formatting, and sparklines. It does **not** support slicers (list slicers as a manual step in `dashboard/README.md` if needed). Prefer it for building a new dashboard from scratch.
+- **XlsxWriter** creates new `.xlsx` files only. It supports charts, Excel tables (`add_table`), data validation, conditional formatting, and sparklines. It does **not** support slicers (list slicers as a manual step in `dashboard/excel/README.md` if needed). Prefer it for building a new dashboard from scratch.
 - **openpyxl** reads and edits existing `.xlsx` files, and is ideal for reading back and checking a file. When resaving an existing file, it can drop features it does not model (such as sparklines, slicers or complex charts) and does not resize tables or update formulas when rows change.
 
 ## Filters without pivot tables

@@ -2,8 +2,8 @@
 
 - **For:** <decision-maker named in brief.md>
 - **Date:** <date>
-- **Reports combined:** `reports/sql-report.md`, `reports/python-report.md` (if used), `dashboard/README.md`
-- **Review:** `reports/dashboard-review.md` (<verdict>)
+- **Reports combined:** `reports/sql-report.md`, `reports/python-report.md` (if used), `dashboard/<tool>/README.md`
+- **Review:** `reports/dashboard-review-<tool>.md` (<verdict>, one line per dashboard)
 
 ## Main answer
 
@@ -25,9 +25,9 @@ Order questions by importance to the decision. Cover every answered question acr
 
 ## Using the dashboard
 
-Summarize from `dashboard/README.md` so the decision-maker can open and trust the file:
+Summarize from each `dashboard/<tool>/README.md`, one block per dashboard, so the decision-maker can open and trust the file:
 
-- **File and tool:** <path in `dashboard/`, program and version needed>
+- **File and tool:** <path in `dashboard/<tool>/`, program and version needed>
 - **How to open and refresh:** <steps to open, connect data, and finish any manual steps>
 - **Quick check:** <two or three key numbers to confirm the dashboard matches this report>
 

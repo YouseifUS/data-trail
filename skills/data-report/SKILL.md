@@ -16,7 +16,7 @@ If the stage above is empty, or is not `sql`, `python` or `dashboard`, ask which
 
 ## Before you start
 
-1. Read `brief.md`, the tickets in `tickets/<stage>/`, the stage code, the source report (for "Decisions made"), and `reports/<stage>-review.md`. For the `dashboard` stage, also read `reports/sql-report.md`, `reports/python-report.md` (if it exists) and `dashboard/README.md`.
+1. Read `brief.md`, the tickets in `tickets/<stage>/`, the stage code, the source report (for "Decisions made"), and `reports/<stage>-review.md`. For the `dashboard` stage, also read `reports/sql-report.md`, `reports/python-report.md` (if it exists), and for each dashboard its `dashboard/<tool>/README.md` and `reports/dashboard-review-<tool>.md`. In this stage, `reports/<stage>-review.md` means each dashboard's review file, and `<tool>` is `excel`, `powerbi` or `tableau`. One final report covers every dashboard in the project.
 2. Check the review before writing:
    - If `reports/<stage>-review.md` is missing, or its verdict is `Needs fixes`, tell the user and ask before going on.
    - Check that the review is not older than the work: if tickets or code changed after the review, tell the user and ask before going on.
@@ -39,7 +39,7 @@ Write for the decision-maker named in `brief.md`, in simple words. Order section
 - **Show what a rate is divided by:** if a table has a rate, it also shows the two numbers behind it, so that the reader gets the same rate. If some rows are left out of the rate, show the count without them.
 - **State limits honestly:** report effect sizes, small groups, cleaning decisions that change the numbers and by how much, open problems, and unanswered questions with what is needed to answer them.
 - **Unanswered questions:** in `reports/sql-report.md`, list every unanswered question clearly with its status and reason, because `/python-gaps` reads this section next.
-- **Final report (`dashboard` stage):** pull the answers from all stages together, explain how to open and use the dashboard (from `dashboard/README.md`), and list the remaining open problems. Dashboard numbers must match the reports; if they do not, stop and tell the user.
+- **Final report (`dashboard` stage):** pull the answers from all stages together, explain how to open and use the dashboard (from each `dashboard/<tool>/README.md`), and list the remaining open problems. Dashboard numbers must match the reports; if they do not, stop and tell the user.
 
 ### 2. Update brief.md
 

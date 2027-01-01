@@ -22,7 +22,9 @@ Read `brief.md`, the source report for the stage, all tickets in `tickets/<stage
 |---|---|---|
 | sql | `reports/sql-explore.md` | `/sql-explore` |
 | python | `reports/python-gaps.md` | `/python-gaps` |
-| dashboard | `reports/dashboard-plan.md` | `/dashboard-plan` |
+| dashboard | `reports/dashboard-plan-<tool>.md` | `/dashboard-plan` |
+
+There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). If more than one exists, ask which dashboard to review. Read only that tool's tickets and `dashboard/<tool>/`, and write the review to `reports/dashboard-review-<tool>.md`. Wherever this skill says `reports/<stage>-review.md`, that is the file for the dashboard stage.
 
 If a needed file is missing, ask whether that step was skipped on purpose or if the user wants to run its skill first. If `reports/<stage>-review.md` already exists, this is a re-review after fixes: verify every `Fix` ticket again, whatever its status says, and check whether any fix broke something else.
 

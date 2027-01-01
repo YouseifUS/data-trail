@@ -49,10 +49,10 @@ flowchart TD
 | `/excel-prep` | Turns messy spreadsheets or CSVs into tidy CSVs (structure only) | `data/csv/*.csv` |
 | `/sql-explore` | Explores a database or CSVs read-only and lists data problems | `sql/00-load.sql`, `sql/01-explore.sql`, `reports/sql-explore.md` |
 | `/python-gaps` | Plans the simplest Python methods for questions SQL did not answer | `reports/python-gaps.md` |
-| `/dashboard-plan` | Interviews you and designs a focused dashboard without building it | `reports/dashboard-plan.md` |
+| `/dashboard-plan` | Interviews you and designs a focused dashboard without building it | `reports/dashboard-plan-<tool>.md` |
 | `/data-tickets [sql \| python \| dashboard]` | Splits a stage's exploration or plan into small, ordered tickets | `tickets/<stage>/*.md` |
-| `/run-tickets [sql \| python \| dashboard] [ticket number]` | Runs open tickets (or one ticket) in order, checks results, and logs them | `sql/`, `notebooks/`, `dashboard/`, `data/clean/`, ticket results |
-| `/data-review [sql \| python \| dashboard]` | Recalculates results read-only and opens `Fix` tickets for real problems | `reports/<stage>-review.md`, `tickets/<stage>/*.md` |
+| `/run-tickets [sql \| python \| dashboard] [ticket number]` | Runs open tickets (or one ticket) in order, checks results, and logs them | `sql/`, `notebooks/`, `dashboard/<tool>/`, `data/clean/`, ticket results |
+| `/data-review [sql \| python \| dashboard]` | Recalculates results read-only and opens `Fix` tickets for real problems | `reports/<stage>-review.md` (`dashboard-review-<tool>.md`), `tickets/<stage>/*.md` |
 | `/data-report [sql \| python \| dashboard]` | Writes a decision-maker report from verified results and updates `brief.md` | `reports/<stage>-report.md` (or `reports/final-report.md`), `brief.md` |
 
 ## Installation

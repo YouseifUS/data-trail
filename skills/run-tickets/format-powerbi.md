@@ -33,7 +33,7 @@ Official docs read on 2027-01-01: [TMDL overview](https://learn.microsoft.com/en
 
 ## Desktop version and preview options
 
-PBIR is generally available and is the default report format, so a current release of Power BI Desktop needs no preview option. Which release was the first is not confirmed. Tell the user in `dashboard/README.md` to use a current release.
+PBIR is generally available and is the default report format, so a current release of Power BI Desktop needs no preview option. Which release was the first is not confirmed. Tell the user in `dashboard/powerbi/README.md` to use a current release.
 
 Windows limits a path to 260 characters by default, so keep folder and table names short.
 

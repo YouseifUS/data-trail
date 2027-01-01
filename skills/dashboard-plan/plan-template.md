@@ -1,6 +1,7 @@
 # Dashboard plan: <project name>
 
 - **Tool and format:** <Excel (.xlsx), Power BI (.pbip) or Tableau (.twb / .twbx)>
+- **Output folder:** <`dashboard/excel/`, `dashboard/powerbi/` or `dashboard/tableau/`; the file, its script and its `README.md` all go here>
 - **Audience and cadence:** <who uses it, for which decision, and how often>
 - **Opened on:** <operating system and program, if relevant>
 - **Sources read:** `brief.md`, `reports/sql-report.md`, `reports/python-report.md` (or "None"), `data/clean/`
