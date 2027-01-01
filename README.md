@@ -118,13 +118,6 @@ For `/excel-prep`, `examples/nile-stores/` shows a messy workbook ([sales report
 - **No passwords or personal data.** Reports, tickets, code, and dashboards exclude passwords, names, emails, and phone numbers.
 - **A wrong ticket is not followed.** If a ticket would change valid data or break a KPI rule, `/run-tickets` marks it `Blocked` and explains why. Tickets that do not depend on it continue.
 
-## Limits
-
-- Tested with PostgreSQL 18 and MySQL on one synthetic dataset on a Mac.
-- Dashboards are generated with code and never opened by the skills, so you must open them and check the layout, formulas, and filters yourself.
-- The Power BI and Tableau outputs were checked against the official schemas, but have not been opened in Power BI Desktop or Tableau.
-- A review by the same model can still miss errors, so read the reports and verify key numbers yourself.
-
 ## License
 
 [MIT](LICENSE)
