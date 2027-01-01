@@ -1,0 +1,69 @@
+table order_items
+	lineageTag: 90aad15e-fed5-51a2-8d9e-5256a9e2ab8f
+
+	measure Revenue =
+			SUMX(
+				FILTER(order_items, RELATED(orders[status]) <> "cancelled"),
+				order_items[quantity] * order_items[unit_price]
+			)
+		formatString: #,0.00
+		lineageTag: bfe8e621-77d1-5b0d-a4c1-c9a8c6d8fa3c
+
+	measure 'Units sold' =
+			SUMX(
+				FILTER(order_items, RELATED(orders[status]) <> "cancelled"),
+				order_items[quantity]
+			)
+		formatString: #,0
+		lineageTag: 87f5d853-1239-5cc6-be07-d1e15188dd2c
+
+	column order_item_id
+		dataType: string
+		lineageTag: a358bd6d-57d2-56e2-a57d-f72454364191
+		summarizeBy: none
+		sourceColumn: order_item_id
+
+	column order_id
+		dataType: string
+		lineageTag: 62167c62-8afa-5610-a64a-b82ae5845444
+		summarizeBy: none
+		sourceColumn: order_id
+
+	column product_id
+		dataType: string
+		lineageTag: cb0e8838-6596-5c0c-b50f-fb087de9bd17
+		summarizeBy: none
+		sourceColumn: product_id
+
+	column quantity
+		dataType: int64
+		formatString: 0
+		lineageTag: 681c4fba-d5f1-5ae8-9080-eaf3a454e33a
+		summarizeBy: none
+		sourceColumn: quantity
+
+	column unit_price
+		dataType: decimal
+		formatString: #,0.00
+		lineageTag: be27ded8-8ae1-51c5-99b7-367af09d2463
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column has_no_order
+		dataType: boolean
+		lineageTag: 1765190e-f80f-50c1-9001-7ff111686eec
+		summarizeBy: none
+		sourceColumn: has_no_order
+
+	partition order_items = m
+		mode: import
+		source =
+				let
+					Source = Csv.Document(File.Contents(DataFolder & "\order_items.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+					Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+					Selected = Table.SelectColumns(Headers, {"order_item_id", "order_id", "product_id", "quantity", "unit_price", "has_no_order"}),
+					Filtered = Table.SelectRows(Selected, each [has_no_order] <> "true"),
+					Blanks = Table.ReplaceValue(Filtered, "", null, Replacer.ReplaceValue, {"order_item_id", "order_id", "product_id", "quantity", "unit_price", "has_no_order"}),
+					Typed = Table.TransformColumnTypes(Blanks, {{"order_item_id", type text}, {"order_id", type text}, {"product_id", type text}, {"quantity", Int64.Type}, {"unit_price", Currency.Type}, {"has_no_order", type logical}}, "en-US")
+				in
+					Typed
