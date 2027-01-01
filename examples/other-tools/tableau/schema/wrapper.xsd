@@ -1,7 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<!-- Entry point for validation: loads the two stand-ins, then the official Tableau XSD unchanged. -->
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="xml.xsd"/>
-  <xs:import namespace="http://www.tableausoftware.com/xml/user" schemaLocation="user.xsd"/>
-  <xs:include schemaLocation="twb_2026.3.0.xsd"/>
-</xs:schema>
