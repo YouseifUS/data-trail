@@ -60,7 +60,7 @@ flowchart TD
 Clone the repository and copy all nine folders from `skills/` into your Claude Code skills folder. Keep all nine together, because `data-review` uses the ticket template inside `data-tickets`.
 
 ```sh
-git clone <repository-url> data-trail
+git clone https://github.com/YouseifUS/data-trail.git
 
 # For one project:
 mkdir -p .claude/skills && cp -r data-trail/skills/* .claude/skills/
@@ -124,3 +124,7 @@ For `/excel-prep`, `examples/nile-stores/` shows a messy workbook ([sales report
 - Dashboards are generated with code and never opened by the skills, so you must open them and check the layout, formulas, and filters yourself.
 - The Power BI and Tableau outputs were checked against the official schemas, but have not been opened in Power BI Desktop or Tableau.
 - A review by the same model can still miss errors, so read the reports and verify key numbers yourself.
+
+## License
+
+[MIT](LICENSE)
