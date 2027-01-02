@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Understand the project well enough that someone else could do the analysis, then write it down in `brief.md`. Every later skill starts from this file, so a gap here becomes a wrong answer later.
 
+Run this skill only when the user asks for it by name.
+
 Do no analysis and no cleaning here.
 
 ## Before you start

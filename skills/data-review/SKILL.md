@@ -1,18 +1,17 @@
 ---
 name: data-review
 description: Review the completed work of a stage (sql, python or dashboard) by rerunning and recalculating results read-only. Writes reports/<stage>-review.md and opens Fix tickets for problems found.
-argument-hint: "[sql | python | dashboard]"
-arguments: [stage]
+argument-hint: "[sql | python | dashboard] [excel | powerbi | tableau]"
 disable-model-invocation: true
 ---
 
 # Data review
 
-Stage: **$stage**
-
 Check the work of this stage independently, without changing code, data or existing tickets. Start your reply with one line noting that this skill works best in a new session, because a reviewer who did the work sees what they expect; then continue without stopping.
 
-If the stage above is empty, or is not `sql`, `python` or `dashboard`, ask which one the user means.
+Run this skill only when the user asks for it by name.
+
+The user names the stage when they start this skill: `sql`, `python` or `dashboard`. If the stage is missing or is something else, ask which one they mean. For `dashboard`, they can also name the tool: `excel`, `powerbi` or `tableau`.
 
 ## Before you start
 
@@ -24,7 +23,7 @@ Read `brief.md`, the source report for the stage, all tickets in `tickets/<stage
 | python | `reports/python-gaps.md` | `/python-gaps` |
 | dashboard | `reports/dashboard-plan-<tool>.md` | `/dashboard-plan` |
 
-There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). If more than one exists, ask which dashboard to review. Read only that tool's tickets and `dashboard/<tool>/`, and write the review to `reports/dashboard-review-<tool>.md`. Wherever this skill says `reports/<stage>-review.md`, that is the file for the dashboard stage.
+There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). Review the dashboard for the tool the user named. If they named none and more than one plan exists, ask which dashboard to review. Read only that tool's tickets and `dashboard/<tool>/`, and write the review to `reports/dashboard-review-<tool>.md`. Wherever this skill says `reports/<stage>-review.md`, that is the file for the dashboard stage.
 
 If a needed file is missing, ask whether that step was skipped on purpose or if the user wants to run its skill first. If `reports/<stage>-review.md` already exists, this is a re-review after fixes: verify every `Fix` ticket again, whatever its status says, and check whether any fix broke something else.
 
@@ -49,7 +48,7 @@ Check every stage for:
 
 Before opening a ticket, try to prove the problem wrong: a false alarm costs the user time and can break correct work. Do not report a decision the user made as a problem, and do not open a second ticket for a problem that already has one. The exception is a `Done` fix that did not work: open a new ticket that names the old one, because you do not change existing tickets.
 
-Open one ticket per problem in `tickets/<stage>/` using [../data-tickets/ticket-template.md](../data-tickets/ticket-template.md), with Type `Fix` and numbers continuing from the highest existing ticket. Include evidence, the expected value, and a check that can fail; both the expected numbers and suggested fix must come from evidence.
+Open one ticket per problem in `tickets/<stage>/` using [ticket-template.md](ticket-template.md), with Type `Fix` and numbers continuing from the highest existing ticket. Include evidence, the expected value, and a check that can fail; both the expected numbers and suggested fix must come from evidence.
 
 - `High`: a wrong answer, lost valid data or leaked personal data.
 - `Medium`: could mislead, or will go wrong later, but no main answer changes.
@@ -75,5 +74,5 @@ Set **Verdict** on its own field line to one of two exact English phrases:
 
 1. Save `reports/<stage>-review.md` and any new `Fix` tickets.
 2. Give a short summary with the verdict, the key findings, and any open problems.
-3. Suggest the next skill and say why: `/run-tickets` with the same stage if `Needs fixes` (then `/data-review` again after fixes), or `/data-report` with the same stage if `Ready for report`.
+3. Suggest the next skill and say why: `/run-tickets` with the same stage (and the same tool for a dashboard) if `Needs fixes` (then `/data-review` again after fixes), or `/data-report` with the same stage if `Ready for report`.
 4. Stop. The user decides what to run next.

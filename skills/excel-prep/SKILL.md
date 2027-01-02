@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Turn messy spreadsheets or structurally messy CSV files into tidy CSV files in `data/csv/` that SQL and Python can read reliably. Produce only the CSV files in `data/csv/`, with no report file and no analysis.
 
+Run this skill only when the user asks for it by name.
+
 ## Before you start
 
 1. Read `brief.md` if it exists. Do not ask about it if it is missing.

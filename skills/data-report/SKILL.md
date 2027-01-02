@@ -2,17 +2,16 @@
 name: data-report
 description: Write a clear report for the decision-maker from the verified work of a stage (sql, python or dashboard), and update question statuses and changed rules in brief.md.
 argument-hint: "[sql | python | dashboard]"
-arguments: [stage]
 disable-model-invocation: true
 ---
 
 # Data report
 
-Stage: **$stage**
-
 Turn the verified results of this stage into a clear story for the person named in `brief.md` who makes the decision, not for an analyst. Then bring `brief.md` up to date.
 
-If the stage above is empty, or is not `sql`, `python` or `dashboard`, ask which one the user means.
+Run this skill only when the user asks for it by name.
+
+The user names the stage when they start this skill: `sql`, `python` or `dashboard`. If the stage is missing or is something else, ask which one they mean.
 
 ## Before you start
 

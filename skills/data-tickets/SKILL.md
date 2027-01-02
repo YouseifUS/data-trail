@@ -1,18 +1,17 @@
 ---
 name: data-tickets
 description: Turn the exploration summary or plan of a stage (sql, python or dashboard) into small, ordered tickets in tickets/<stage>/. Executes nothing.
-argument-hint: "[sql | python | dashboard]"
-arguments: [stage]
+argument-hint: "[sql | python | dashboard] [excel | powerbi | tableau]"
 disable-model-invocation: true
 ---
 
 # Data tickets
 
-Stage: **$stage**
-
 Split the work of this stage into small tickets that can each be run and checked alone. The user reads and edits them before anything is executed, so each ticket must be clear without this conversation.
 
-If the stage above is empty, or is not `sql`, `python` or `dashboard`, ask which one the user means.
+Run this skill only when the user asks for it by name.
+
+The user names the stage when they start this skill: `sql`, `python` or `dashboard`. If the stage is missing or is something else, ask which one they mean. For `dashboard`, they can also name the tool: `excel`, `powerbi` or `tableau`.
 
 ## Before you start
 
@@ -24,7 +23,7 @@ Read `brief.md` and the source file for the stage:
 | python | `reports/python-gaps.md` | `/python-gaps` |
 | dashboard | `reports/dashboard-plan-<tool>.md` | `/dashboard-plan` |
 
-There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). If more than one exists, ask which one this run is for.
+There is one dashboard plan per tool (`excel`, `powerbi`, `tableau`). Use the plan for the tool the user named. If they named none and more than one plan exists, ask which one this run is for.
 
 If a file is missing, ask the user: did they skip that step on purpose, or do they want to run its skill first?
 
@@ -74,5 +73,5 @@ Show a table with the number, title, type, question, affected rows and dependenc
 
 1. Save the tickets and show the list.
 2. Remind the user to edit the tickets now, because running them means approving them.
-3. Suggest the next skill and say why: `/run-tickets` with the same stage, to run the open tickets in order.
+3. Suggest the next skill and say why: `/run-tickets` with the same stage (and the same tool for a dashboard), to run the open tickets in order.
 4. Stop. The user decides what to run next.

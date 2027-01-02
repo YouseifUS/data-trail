@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Decide which unanswered questions truly need Python, choose the simplest method that fits each one, and check whether the data meets its conditions. Write only `reports/python-gaps.md`: no notebooks, no code files, no charts, and no analysis results.
 
+Run this skill only when the user asks for it by name.
+
 ## Before you start
 
 1. Read `brief.md` and `reports/sql-report.md`.

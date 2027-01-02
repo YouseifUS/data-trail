@@ -8,6 +8,8 @@ disable-model-invocation: true
 
 Find out what the data really contains, what is wrong with it, and what that means for each business question. Cleaning comes later, in tickets, so change nothing here.
 
+Run this skill only when the user asks for it by name.
+
 ## Before you start
 
 1. Read `brief.md`. If it is missing, ask the user: did they skip that step on purpose, or do they want to run `/data-brief` first? Without it, ask for the business questions, because every problem is judged by its effect on them.

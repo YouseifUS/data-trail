@@ -1,19 +1,17 @@
 ---
 name: run-tickets
 description: Run the open tickets of a stage (sql, python or dashboard) in order, or one ticket by number. Checks each result and writes it in the ticket.
-argument-hint: "[sql | python | dashboard] [ticket number]"
-arguments: [stage, ticket]
+argument-hint: "[sql | python | dashboard] [excel | powerbi | tableau] [ticket number]"
 disable-model-invocation: true
 ---
 
 # Run tickets
 
-Stage: **$stage**
-Ticket: **$ticket** (if empty, run all open tickets)
-
 Do the work in the tickets, check it, and record what happened. Running this skill means that the user approves the tickets, so do not ask for approval again. But approval does not make a wrong ticket right: the user relies on you to notice.
 
-If the stage is empty, or is not `sql`, `python` or `dashboard`, ask which one the user means.
+Run this skill only when the user asks for it by name.
+
+The user names the stage when they start this skill: `sql`, `python` or `dashboard`. If the stage is missing or is something else, ask which one they mean. For `dashboard`, they can also name the tool: `excel`, `powerbi` or `tableau`. They can add a ticket number to run only that ticket. Without a number, run all open tickets of the stage, or of the chosen tool for a dashboard.
 
 ## Before you start
 
@@ -22,8 +20,9 @@ If the stage is empty, or is not `sql`, `python` or `dashboard`, ask which one t
    - sql: [stage-sql.md](stage-sql.md)
    - python: [stage-python.md](stage-python.md)
    - dashboard: [stage-dashboard.md](stage-dashboard.md)
-3. Choose the tickets:
-   - **No ticket number:** all tickets with the status `Open`, in number order, but always after the tickets they depend on.
+3. In the dashboard stage, choose the tool first. Each ticket names its tool folder, such as `dashboard/excel/`. Use the tool the user named, or the tool of the ticket number they gave. If they gave neither and the open tickets are for more than one tool, ask which one to run. Leave the tickets of the other tools alone.
+4. Choose the tickets:
+   - **No ticket number:** all tickets with the status `Open` (in the dashboard stage, only those for the chosen tool), in number order, but always after the tickets they depend on.
    - **A ticket number:** only that ticket, whatever its status. This is how the user retries a `Blocked` ticket. If it depends on a ticket that is not `Done`, say so and ask.
 
 If there is nothing to run, say so and stop.
@@ -63,6 +62,6 @@ If you changed something that `Done` tickets depend on, such as a clean view, th
 2. Summarize in a few lines: how many tickets are `Done`, `Blocked` and waiting, and the main answers.
 3. For each `Blocked` ticket, give the reason and the decision you need.
 4. Suggest the next step and say why:
-   - `/data-review` with the same stage, in a **new session**, so that the review is not influenced by this work.
+   - `/data-review` with the same stage (and the same tool for a dashboard), in a **new session**, so that the review is not influenced by this work.
    - If tickets are `Blocked`, suggest solving those first.
 5. Stop. The user decides what to run next.

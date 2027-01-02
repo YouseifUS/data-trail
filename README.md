@@ -1,113 +1,178 @@
-# data-trail
+<p align="center">
+  <img src="assets/banner.svg" alt="Data Trail: from a business question, through SQL and Python, to a dashboard" width="100%">
+</p>
 
-`data-trail` is a set of nine Claude Code skills that take a data analyst from the first business question to a finished dashboard. By the end of a project, you have a written brief, clean data files, reproducible SQL scripts and Python notebooks, reviewed reports with every number tied to its code, and a dashboard in Excel, Power BI, or Tableau.
+<p align="center">
+  <a href="https://agentskills.io"><img src="https://img.shields.io/badge/format-Agent%20Skills-4FD1C5" alt="Format: Agent Skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-9-12344A" alt="Nine skills"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-F6AD55" alt="License: MIT"></a>
+</p>
 
-## How it works
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#workflow">Workflow</a> ·
+  <a href="#skills">Skills</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="#contributing">Contributing</a>
+</p>
 
-You run each skill by hand. You can skip a stage you do not need, and the next skill asks whether you skipped it on purpose. Each skill saves its output files, sums up what it did, suggests the next skill, and stops. Between steps, you read and edit the files to confirm decisions or adjust tickets. No skill starts another.
+**Data Trail** is a set of nine skills that guide your coding agent through a full data analysis project, from the first business question to a finished dashboard. You stay in control: each skill does one step, saves its work in files you can read and edit, and stops.
 
-```mermaid
-flowchart TD
-    brief["/data-brief"] --> prep["/excel-prep (optional)"]
-    prep --> sqle["/sql-explore"]
-    brief --> sqle
+At the end of a project you have:
 
-    subgraph sql["SQL stage"]
-        sqle --> sqlt["/data-tickets sql"]
-        sqlt --> sqlr["/run-tickets sql"]
-        sqlr --> sqlv["/data-review sql"]
-        sqlv -->|"Needs fixes"| sqlr
-        sqlv -->|"Ready for report"| sqlp["/data-report sql"]
-    end
+- a written brief with exact KPI definitions
+- clean data, with your original files unchanged
+- SQL scripts and Python notebooks that can be run again
+- reviewed reports, with every number tied to the code that produced it
+- a dashboard in Excel, Power BI or Tableau
 
-    sqlp --> pyg["/python-gaps"]
+The skills use the open [Agent Skills](https://agentskills.io) format, which is supported by Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Antigravity and many other agents.
 
-    subgraph py["Python stage"]
-        pyg --> pyt["/data-tickets python"]
-        pyt --> pyr["/run-tickets python"]
-        pyr --> pyv["/data-review python"]
-        pyv -->|"Needs fixes"| pyr
-        pyv -->|"Ready for report"| pyp["/data-report python"]
-    end
+## Quick start
 
-    pyp --> dpl["/dashboard-plan"]
+1. In your project folder, install the skills (needs Node.js 22.20 or later):
 
-    subgraph dash["Dashboard stage"]
-        dpl --> dt["/data-tickets dashboard"]
-        dt --> dr["/run-tickets dashboard"]
-        dr --> dv["/data-review dashboard"]
-        dv -->|"Needs fixes"| dr
-        dv -->|"Ready for report"| dp["/data-report dashboard"]
-    end
-```
+   ```sh
+   npx skills add YouseifUS/data-trail --skill '*' --agent <agent>
+   ```
+
+   Replace `<agent>` with your agent, such as `claude-code` or `codex`. See [Installation](#installation) for more names.
+
+2. Copy your original data files into `data/raw/`.
+
+3. Open your agent in that folder and start the first skill:
+
+   ```text
+   /data-brief
+   ```
+
+   The command looks different in some agents. See [Start a skill](#start-a-skill).
+
+## Workflow
+
+A project starts with a brief, then goes through up to three stages: SQL, Python and dashboard.
+
+<p align="center">
+  <img src="assets/workflow.svg" alt="Workflow, from left to right: data-brief, optional excel-prep, then the SQL, Python and dashboard stages. Each stage starts with its own skill, then runs data-tickets, run-tickets, data-review and data-report." width="100%">
+</p>
+
+**The four stage skills are the same in every stage.** Type the stage name after the skill, such as `/data-tickets sql` or `/data-tickets python`.
+
+**For a dashboard, add the tool too:** `excel`, `powerbi` or `tableau`, such as `/data-tickets dashboard powerbi`. Each tool has its own plan, tickets, folder and review, so one project can have more than one dashboard. If you leave the tool out and there is more than one, the skill asks you. Only `/data-report dashboard` takes no tool, because one final report covers all your dashboards.
+
+- **You start every step.** No skill starts another. Each one sums up what it did, suggests the next one, and stops.
+- **You approve the work before it runs.** Tickets are plain Markdown files. Edit or delete them before `/run-tickets`.
+- **The review is independent.** Run `/data-review` in a new session, so that the agent does not check its own work with the same assumptions.
+- **You can skip a stage you do not need.** The next skill asks whether you skipped it on purpose.
+
+A full project, from start to end:
+
+| Step | Run | You get |
+|---|---|---|
+| 1 | `/data-brief` | `brief.md` |
+| 2 | `/excel-prep` (only for messy files) | `data/csv/` |
+| 3 | `/sql-explore` | A list of data problems and what they affect |
+| 4 | `/data-tickets sql`, `/run-tickets sql`, `/data-review sql`, `/data-report sql` | Clean data and the SQL report |
+| 5 | `/python-gaps` | A plan for the open questions |
+| 6 | `/data-tickets python`, `/run-tickets python`, `/data-review python`, `/data-report python` | Notebooks and the Python report |
+| 7 | `/dashboard-plan excel` | A dashboard design |
+| 8 | `/data-tickets dashboard excel`, `/run-tickets dashboard excel`, `/data-review dashboard excel`, `/data-report dashboard` | The dashboard and the final report |
 
 ## Skills
 
-| Command | What it does | Files it writes |
+| Skill | What it does | Files it writes |
 |---|---|---|
-| `/data-brief` | Interviews you one question at a time on the domain, questions, and KPIs | `brief.md` |
-| `/excel-prep` | Turns messy spreadsheets or CSVs into tidy CSVs (structure only) | `data/csv/*.csv` |
-| `/sql-explore` | Explores a database or CSVs read-only and lists data problems | `sql/00-load.sql`, `sql/01-explore.sql`, `reports/sql-explore.md` |
-| `/python-gaps` | Plans the simplest Python methods for questions SQL did not answer | `reports/python-gaps.md` |
-| `/dashboard-plan` | Interviews you and designs a focused dashboard without building it | `reports/dashboard-plan-<tool>.md` |
-| `/data-tickets [sql \| python \| dashboard]` | Splits a stage's exploration or plan into small, ordered tickets | `tickets/<stage>/*.md` |
-| `/run-tickets [sql \| python \| dashboard] [ticket number]` | Runs open tickets (or one ticket) in order, checks results, and logs them | `sql/`, `notebooks/`, `dashboard/<tool>/`, `data/clean/`, ticket results |
-| `/data-review [sql \| python \| dashboard]` | Recalculates results read-only and opens `Fix` tickets for real problems | `reports/<stage>-review.md` (`dashboard-review-<tool>.md`), `tickets/<stage>/*.md` |
-| `/data-report [sql \| python \| dashboard]` | Writes a decision-maker report from verified results and updates `brief.md` | `reports/<stage>-report.md` (or `reports/final-report.md`), `brief.md` |
+| [`data-brief`](skills/data-brief/SKILL.md) | Interviews you one question at a time on the domain, questions and KPIs | `brief.md` |
+| [`excel-prep`](skills/excel-prep/SKILL.md) | Turns messy spreadsheets or CSVs into tidy CSVs (structure only) | `data/csv/*.csv` |
+| [`sql-explore`](skills/sql-explore/SKILL.md) | Explores a database or CSVs and lists data problems, without cleaning anything | `sql/00-load.sql`, `sql/01-explore.sql`, `reports/sql-explore.md` |
+| [`python-gaps`](skills/python-gaps/SKILL.md) | Plans the simplest Python methods for questions SQL did not answer | `reports/python-gaps.md` |
+| [`dashboard-plan`](skills/dashboard-plan/SKILL.md) `[tool]` | Interviews you and designs a focused dashboard without building it | `reports/dashboard-plan-<tool>.md` |
+| [`data-tickets`](skills/data-tickets/SKILL.md) `<stage> [tool]` | Splits a stage into small, ordered tickets | `tickets/<stage>/*.md` |
+| [`run-tickets`](skills/run-tickets/SKILL.md) `<stage> [tool] [number]` | Runs the open tickets (or one ticket), checks the results and logs them | `sql/`, `notebooks/`, `dashboard/<tool>/`, `data/clean/`, ticket results |
+| [`data-review`](skills/data-review/SKILL.md) `<stage> [tool]` | Recalculates the results without changing them, and opens `Fix` tickets for real problems | `reports/<stage>-review.md` (`dashboard-review-<tool>.md`), `tickets/<stage>/*.md` |
+| [`data-report`](skills/data-report/SKILL.md) `<stage>` | Writes a report for the decision-maker and updates the brief | `reports/<stage>-report.md` (or `reports/final-report.md`), `brief.md` |
+
+`<stage>` is `sql`, `python` or `dashboard`. The tool is `excel`, `powerbi` or `tableau`, and is only for dashboards. Parts in `[ ]` are optional.
 
 ## Installation
 
-Clone the repository and copy all nine folders from `skills/` into your Claude Code skills folder. Keep all nine together, because `data-review` uses the ticket template inside `data-tickets`.
+### With one command
+
+Run this in your project folder. It uses the [skills](https://github.com/vercel-labs/skills) tool and needs Node.js 22.20 or later.
+
+```sh
+npx skills add YouseifUS/data-trail --skill '*' --agent <agent>
+```
+
+| Agent | `<agent>` |
+|---|---|
+| Claude Code | `claude-code` |
+| Codex | `codex` |
+| Cursor | `cursor` |
+| Gemini CLI | `gemini-cli` |
+| OpenCode | `opencode` |
+| GitHub Copilot | `github-copilot` |
+| Antigravity | `antigravity` |
+| Antigravity CLI | `antigravity-cli` |
+
+For other agents, see the [full list](https://github.com/vercel-labs/skills/blob/main/docs/agents.md).
+
+- **All your projects:** add `-g`.
+- **One skill only:** use its name, such as `--skill data-brief`. The skills build on each other's files, so installing all nine is recommended.
+- **Update later:** run `npx skills update`, or `npx skills update -g` if you installed with `-g`.
+
+### By hand
+
+Clone the repository and copy the nine folders into your agent's skills folder:
 
 ```sh
 git clone https://github.com/YouseifUS/data-trail.git
 
-# For one project:
+# Claude Code
 mkdir -p .claude/skills && cp -r data-trail/skills/* .claude/skills/
 
-# Or for all projects:
-mkdir -p ~/.claude/skills && cp -r data-trail/skills/* ~/.claude/skills/
+# Codex, Cursor, Gemini CLI, OpenCode and many others
+mkdir -p .agents/skills && cp -r data-trail/skills/* .agents/skills/
 ```
 
-**Requirements:**
-- Claude Code
-- PostgreSQL or MySQL with its command line client for the SQL stage
-- Python 3 for the Python stage, Excel preparation, and dashboard builds
-- Excel, Tableau, or Power BI Desktop (Windows only) to open the dashboard
+To install for all your projects, use `~/.claude/skills/` or `~/.agents/skills/` instead. If your agent uses another folder, check its documentation.
 
-**Database login:** set up `~/.pgpass` (PostgreSQL) or a MySQL login path before running SQL skills. The skills never ask for a password.
+### Requirements
 
-## Start a project
+- A coding agent that supports Agent Skills and can edit files and run terminal commands
+- PostgreSQL or MySQL with its command line client, for the SQL stage
+- Python 3, for the Python stage, Excel preparation and dashboard builds
+- Excel, Tableau or Power BI Desktop (Windows only), to open the dashboard
 
-Create a project folder with this layout and copy your original files into `data/raw/`:
+**Database login:** set up `~/.pgpass` (PostgreSQL) or a MySQL login path before you run the SQL skills. The skills never ask for a password.
+
+## Start a skill
+
+This README writes commands as in Claude Code. Other agents may differ:
+
+| Agent | Start a skill | With a stage and a ticket number |
+|---|---|---|
+| Claude Code | `/data-brief` | `/run-tickets sql 3` |
+| Codex | `$data-brief` | `$run-tickets sql 3` |
+| Any other agent | "Use the data-brief skill" | "Use the run-tickets skill for the sql stage, ticket 3" |
+
+## Project layout
+
+The skills read and write files in these places in your project folder:
 
 ```text
 my-project/
-├── brief.md
+├── brief.md          questions, KPI rules and assumptions
 ├── data/
-│   ├── raw/
-│   ├── csv/
-│   └── clean/
-├── sql/
-├── notebooks/
-├── tickets/
-├── reports/
-└── dashboard/
+│   ├── raw/          your original files, never changed
+│   ├── csv/          tidy CSV files from /excel-prep
+│   └── clean/        clean data for Python and the dashboard
+├── sql/              load, explore, clean, answer and export scripts
+├── notebooks/        one notebook per question
+├── tickets/          the work, split by stage
+├── reports/          plans, reviews and reports
+└── dashboard/        one folder per tool
 ```
-
-Open Claude Code in the project folder and run `/data-brief`. After you confirm `brief.md`, run `/excel-prep` if your source files are Excel workbooks or structurally messy CSVs, or go straight to `/sql-explore` for clean CSVs or a database.
-
-## Example walkthrough
-
-The `examples/shop-orders/` folder holds a worked example built on synthetic data from [examples/make_dataset.py](examples/make_dataset.py):
-
-- **Brief:** [brief.md](examples/shop-orders/brief.md) sets six questions for an online shop in Egypt across 2,446 raw order rows and 4,715 item rows in 2025. Q6 (most profitable categories) stayed `Data Missing` because no file has product costs.
-- **SQL exploration:** [00-load.sql](examples/shop-orders/sql/00-load.sql) loaded all five CSVs as text, and [01-explore.sql](examples/shop-orders/sql/01-explore.sql) and [sql-explore.md](examples/shop-orders/reports/sql-explore.md) found 15 problems, including order O00778 with 999 units instead of 3 (667,320.00 too high), test account `C0999` (15 orders, 285,750.00), 33 unusable delivery dates, and 14 missing days in August. They kept valid outliers such as wholesale order O02396 (400 units, 148,400.00).
-- **SQL tickets, run, review, and report:** 19 tickets built clean views in [02-clean.sql](examples/shop-orders/sql/02-clean.sql), answered Q1, Q3, Q4, and Q5 in [03-answers.sql](examples/shop-orders/sql/03-answers.sql), and exported `data/clean/` in [04-export.sql](examples/shop-orders/sql/04-export.sql). [sql-review.md](examples/shop-orders/reports/sql-review.md) recalculated every figure from raw CSVs with verdict `Ready for report`, and [sql-report.md](examples/shop-orders/reports/sql-report.md) reported Aswan (39.5%) and Tanta (24.9%) as the highest late rates, revenue of 5,928,350.25 across 6,234 units, and a 58.1% repeat rate (365 of 628 customers).
-- **Python gaps, run, review, and report:** [python-gaps.md](examples/shop-orders/reports/python-gaps.md) planned clustered tests for Q2 and two extra checks. [02-late-orders-and-returns.ipynb](examples/shop-orders/notebooks/02-late-orders-and-returns.ipynb) found that 23.8% of late orders had a return against 9.8% of on-time orders (a 14.05-point gap, 95% interval 10.02 to 18.09). The first review opened Fix ticket [08](examples/shop-orders/tickets/python/08-s1-show-tanta-depends-on-large-customers.md) because Tanta's gap (7.6 points, -1.1 to 16.2) rises to 14.2 points (3.0 to 25.4) without the 20 largest customers; after fixing [06-late-rate-differences-between-cities.ipynb](examples/shop-orders/notebooks/06-late-rate-differences-between-cities.ipynb), [python-review.md](examples/shop-orders/reports/python-review.md) passed and [python-report.md](examples/shop-orders/reports/python-report.md) confirmed Aswan (+22.5 points) while marking Tanta uncertain.
-- **Dashboard plan, build, review, and final report:** [dashboard-plan.md](examples/shop-orders/reports/dashboard-plan.md) designed a three-sheet Excel workbook ([shop_orders_2025.xlsx](examples/shop-orders/dashboard/shop_orders_2025.xlsx), documented in [dashboard/README.md](examples/shop-orders/dashboard/README.md)) with no personal data. [dashboard-review.md](examples/shop-orders/reports/dashboard-review.md) recalculated the numbers from the raw CSVs and checked all 234 formulas. The first review opened Fix ticket [16](examples/shop-orders/tickets/dashboard/16-units-chart-toys-wholesale-note.md) because the units chart put Toys first with 1,370 units, and without the wholesale order it has 970, the fewest. After the fix the review passed, and [final-report.md](examples/shop-orders/reports/final-report.md) brought all the answers together for the owners. Nobody has opened this workbook in Excel yet.
-
-For `/excel-prep`, `examples/nile-stores/` shows a messy workbook ([sales report 2025.xlsx](examples/nile-stores/data/raw/sales%20report%202025.xlsx)) generated by [examples/make_messy_workbook.py](examples/make_messy_workbook.py) alongside the five tidy CSVs made from it ([sales.csv](examples/nile-stores/data/csv/sales.csv), [branch_targets.csv](examples/nile-stores/data/csv/branch_targets.csv), [expenses.csv](examples/nile-stores/data/csv/expenses.csv), [stock.csv](examples/nile-stores/data/csv/stock.csv), and [old_prices.csv](examples/nile-stores/data/csv/old_prices.csv)).
 
 ## Rules the skills follow
 
@@ -117,6 +182,10 @@ For `/excel-prep`, `examples/nile-stores/` shows a messy workbook ([sales report
 - **No cause from a relation.** A statistical link is reported as a link, never as proof that one thing caused another.
 - **No passwords or personal data.** Reports, tickets, code, and dashboards exclude passwords, names, emails, and phone numbers.
 - **A wrong ticket is not followed.** If a ticket would change valid data or break a KPI rule, `/run-tickets` marks it `Blocked` and explains why. Tickets that do not depend on it continue.
+
+## Contributing
+
+Bug reports, ideas and pull requests are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first, or [open an issue](https://github.com/YouseifUS/data-trail/issues).
 
 ## License
 

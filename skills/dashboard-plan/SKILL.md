@@ -1,12 +1,17 @@
 ---
 name: dashboard-plan
 description: Plan a dashboard in Excel, Power BI or Tableau from the verified reports and clean data. Interviews you one question at a time and writes reports/dashboard-plan-<tool>.md without building the file.
+argument-hint: "[excel | powerbi | tableau]"
 disable-model-invocation: true
 ---
 
 # Dashboard plan
 
 Design a clear, focused dashboard that supports the decision in `brief.md`, then write the plan in `reports/dashboard-plan-<tool>.md`, where `<tool>` is `excel`, `powerbi` or `tableau`. Each tool has its own plan, so planning a second dashboard does not change the first. Output only that file: no workbook, no project files, and no scripts.
+
+Run this skill only when the user asks for it by name.
+
+The user can name the tool when they start this skill: `excel`, `powerbi` or `tableau`. If they did, do not ask about the tool again.
 
 ## Before you start
 
@@ -61,5 +66,5 @@ Use [plan-template.md](plan-template.md). Take every expected KPI value and limi
 
 1. Save `reports/dashboard-plan-<tool>.md`.
 2. Give a short summary: the chosen tool, the pages and KPIs, the manual steps, and any unanswered questions left out.
-3. Suggest `/data-tickets dashboard`, name the tool, and say why: to turn the plan into small, ordered build tickets.
+3. Suggest `/data-tickets dashboard <tool>` with the chosen tool, and say why: to turn the plan into small, ordered build tickets.
 4. Stop. The user decides what to run next.

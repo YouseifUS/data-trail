@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 880" role="img" aria-labelledby="t d">
+  <title id="t">Data Trail workflow</title>
+  <desc id="d">From left to right. Start: /data-brief, then the optional /excel-prep. SQL stage: /sql-explore, then /data-tickets, /run-tickets, /data-review and /data-report, each followed by the word sql. Python stage: /python-gaps, then the same four with python. Dashboard stage: /dashboard-plan excel, then the first three with dashboard excel, and /data-report dashboard. Use powerbi or tableau instead of excel for those tools. When a review needs fixes, /run-tickets runs again.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B1B2B"/><stop offset="1" stop-color="#12344A"/></linearGradient>
+    <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#DCE8F0"/></marker>
+    <marker id="f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#FC8181"/></marker>
+  </defs>
+  <rect width="1600" height="880" rx="20" fill="url(#bg)"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+    <rect x="30" y="40" width="355" height="800" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#4FD1C5" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="207.5" y="90" font-size="28" font-weight="700" letter-spacing="2" fill="#4FD1C5">START</text>
+    <rect x="50" y="118" width="285" height="92" rx="12" fill="#4FD1C5"/>
+    <text x="192.5" y="159" font-size="22" font-weight="700" fill="#0B1B2B">/data-brief</text>
+    <text x="192.5" y="188" font-size="18" fill="#0B1B2B">Agree on questions and KPIs</text>
+    <rect x="50" y="244" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#4FD1C5" stroke-width="2.5" stroke-dasharray="9 7"/>
+    <text x="192.5" y="285" font-size="22" font-weight="700" fill="#FFFFFF">/excel-prep</text>
+    <text x="192.5" y="314" font-size="18" fill="#B8CBD9">Tidy messy Excel or CSV files</text>
+    <path d="M192.5 212 V241" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <text x="192.5" y="366" font-size="19" font-weight="600" fill="#4FD1C5">Optional</text>
+    <text x="207.5" y="790" font-size="16" letter-spacing="1" fill="#B8CBD9">YOU GET</text>
+    <text x="207.5" y="818" font-size="21" font-weight="600" fill="#4FD1C5">Project brief</text>
+    <rect x="425" y="40" width="355" height="800" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#87C5A0" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="602.5" y="90" font-size="28" font-weight="700" letter-spacing="2" fill="#87C5A0">SQL</text>
+    <rect x="445" y="118" width="285" height="92" rx="12" fill="#87C5A0"/>
+    <text x="587.5" y="159" font-size="22" font-weight="700" fill="#0B1B2B">/sql-explore</text>
+    <text x="587.5" y="188" font-size="18" fill="#0B1B2B">Find the data problems</text>
+    <rect x="445" y="244" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#87C5A0" stroke-width="2.5"/>
+    <text x="587.5" y="285" font-size="22" font-weight="700" fill="#FFFFFF">/data-tickets <tspan fill="#87C5A0">sql</tspan></text>
+    <text x="587.5" y="314" font-size="18" fill="#B8CBD9">Split the work</text>
+    <path d="M587.5 212 V241" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="445" y="370" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#87C5A0" stroke-width="2.5"/>
+    <text x="587.5" y="411" font-size="22" font-weight="700" fill="#FFFFFF">/run-tickets <tspan fill="#87C5A0">sql</tspan></text>
+    <text x="587.5" y="440" font-size="18" fill="#B8CBD9">Do and check the work</text>
+    <path d="M587.5 338 V367" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="445" y="496" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#87C5A0" stroke-width="2.5"/>
+    <text x="587.5" y="537" font-size="22" font-weight="700" fill="#FFFFFF">/data-review <tspan fill="#87C5A0">sql</tspan></text>
+    <text x="587.5" y="566" font-size="18" fill="#B8CBD9">Recalculate the results</text>
+    <path d="M587.5 464 V493" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="445" y="622" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#87C5A0" stroke-width="2.5"/>
+    <text x="587.5" y="663" font-size="22" font-weight="700" fill="#FFFFFF">/data-report <tspan fill="#87C5A0">sql</tspan></text>
+    <text x="587.5" y="692" font-size="18" fill="#B8CBD9">Write the report</text>
+    <path d="M587.5 590 V619" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M732 542.0 H744 Q754 542.0 754 532.0 V426.0 Q754 416.0 744 416.0 H734" fill="none" stroke="#FC8181" stroke-width="3" marker-end="url(#f)"/>
+    <text transform="translate(773 479.0) rotate(-90)" font-size="17" font-weight="600" fill="#FC8181">Needs fixes</text>
+    <text x="602.5" y="790" font-size="16" letter-spacing="1" fill="#B8CBD9">YOU GET</text>
+    <text x="602.5" y="818" font-size="21" font-weight="600" fill="#87C5A0">Clean data + SQL report</text>
+    <rect x="820" y="40" width="355" height="800" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#D9CF7A" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="997.5" y="90" font-size="28" font-weight="700" letter-spacing="2" fill="#D9CF7A">PYTHON</text>
+    <rect x="840" y="118" width="285" height="92" rx="12" fill="#D9CF7A"/>
+    <text x="982.5" y="159" font-size="22" font-weight="700" fill="#0B1B2B">/python-gaps</text>
+    <text x="982.5" y="188" font-size="18" fill="#0B1B2B">Plan what SQL cannot answer</text>
+    <rect x="840" y="244" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#D9CF7A" stroke-width="2.5"/>
+    <text x="982.5" y="285" font-size="22" font-weight="700" fill="#FFFFFF">/data-tickets <tspan fill="#D9CF7A">python</tspan></text>
+    <text x="982.5" y="314" font-size="18" fill="#B8CBD9">Split the work</text>
+    <path d="M982.5 212 V241" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="840" y="370" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#D9CF7A" stroke-width="2.5"/>
+    <text x="982.5" y="411" font-size="22" font-weight="700" fill="#FFFFFF">/run-tickets <tspan fill="#D9CF7A">python</tspan></text>
+    <text x="982.5" y="440" font-size="18" fill="#B8CBD9">Do and check the work</text>
+    <path d="M982.5 338 V367" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="840" y="496" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#D9CF7A" stroke-width="2.5"/>
+    <text x="982.5" y="537" font-size="22" font-weight="700" fill="#FFFFFF">/data-review <tspan fill="#D9CF7A">python</tspan></text>
+    <text x="982.5" y="566" font-size="18" fill="#B8CBD9">Recalculate the results</text>
+    <path d="M982.5 464 V493" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="840" y="622" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#D9CF7A" stroke-width="2.5"/>
+    <text x="982.5" y="663" font-size="22" font-weight="700" fill="#FFFFFF">/data-report <tspan fill="#D9CF7A">python</tspan></text>
+    <text x="982.5" y="692" font-size="18" fill="#B8CBD9">Write the report</text>
+    <path d="M982.5 590 V619" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M1127 542.0 H1139 Q1149 542.0 1149 532.0 V426.0 Q1149 416.0 1139 416.0 H1129" fill="none" stroke="#FC8181" stroke-width="3" marker-end="url(#f)"/>
+    <text transform="translate(1168 479.0) rotate(-90)" font-size="17" font-weight="600" fill="#FC8181">Needs fixes</text>
+    <text x="997.5" y="790" font-size="16" letter-spacing="1" fill="#B8CBD9">YOU GET</text>
+    <text x="997.5" y="818" font-size="21" font-weight="600" fill="#D9CF7A">Notebooks + Python report</text>
+    <rect x="1215" y="40" width="355" height="800" rx="18" fill="#FFFFFF" fill-opacity="0.05" stroke="#F6AD55" stroke-opacity="0.45" stroke-width="2"/>
+    <text x="1392.5" y="90" font-size="28" font-weight="700" letter-spacing="2" fill="#F6AD55">DASHBOARD</text>
+    <rect x="1235" y="118" width="285" height="92" rx="12" fill="#F6AD55"/>
+    <text x="1377.5" y="159" font-size="17.5" font-weight="700" fill="#0B1B2B">/dashboard-plan excel</text>
+    <text x="1377.5" y="188" font-size="18" fill="#0B1B2B">Design the dashboard</text>
+    <rect x="1235" y="244" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#F6AD55" stroke-width="2.5"/>
+    <text x="1377.5" y="285" font-size="17.5" font-weight="700" fill="#FFFFFF">/data-tickets <tspan fill="#F6AD55">dashboard excel</tspan></text>
+    <text x="1377.5" y="314" font-size="18" fill="#B8CBD9">Split the work</text>
+    <path d="M1377.5 212 V241" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="1235" y="370" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#F6AD55" stroke-width="2.5"/>
+    <text x="1377.5" y="411" font-size="17.5" font-weight="700" fill="#FFFFFF">/run-tickets <tspan fill="#F6AD55">dashboard excel</tspan></text>
+    <text x="1377.5" y="440" font-size="18" fill="#B8CBD9">Do and check the work</text>
+    <path d="M1377.5 338 V367" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="1235" y="496" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#F6AD55" stroke-width="2.5"/>
+    <text x="1377.5" y="537" font-size="17.5" font-weight="700" fill="#FFFFFF">/data-review <tspan fill="#F6AD55">dashboard excel</tspan></text>
+    <text x="1377.5" y="566" font-size="18" fill="#B8CBD9">Recalculate the results</text>
+    <path d="M1377.5 464 V493" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <rect x="1235" y="622" width="285" height="92" rx="12" fill="#0B1B2B" stroke="#F6AD55" stroke-width="2.5"/>
+    <text x="1377.5" y="663" font-size="17.5" font-weight="700" fill="#FFFFFF">/data-report <tspan fill="#F6AD55">dashboard</tspan></text>
+    <text x="1377.5" y="692" font-size="18" fill="#B8CBD9">Write the report</text>
+    <path d="M1377.5 590 V619" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M1522 542.0 H1534 Q1544 542.0 1544 532.0 V426.0 Q1544 416.0 1534 416.0 H1524" fill="none" stroke="#FC8181" stroke-width="3" marker-end="url(#f)"/>
+    <text transform="translate(1563 479.0) rotate(-90)" font-size="17" font-weight="600" fill="#FC8181">Needs fixes</text>
+    <text x="1392.5" y="790" font-size="16" letter-spacing="1" fill="#B8CBD9">YOU GET</text>
+    <text x="1392.5" y="818" font-size="21" font-weight="600" fill="#F6AD55">Dashboard + final report</text>
+    <path d="M337 164.0 H441" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M337 290.0 H393.0 Q405.0 290.0 405.0 278.0 V176.0 Q405.0 164.0 417.0 164.0 H441" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M732 668.0 H788.0 Q800.0 668.0 800.0 656.0 V176.0 Q800.0 164.0 812.0 164.0 H836" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <path d="M1127 668.0 H1183.0 Q1195.0 668.0 1195.0 656.0 V176.0 Q1195.0 164.0 1207.0 164.0 H1231" fill="none" stroke="#DCE8F0" stroke-width="3" marker-end="url(#m)"/>
+    <text x="1377.5" y="742" font-size="17" fill="#DCE8F0">Or <tspan font-weight="700" fill="#F6AD55">powerbi</tspan> or <tspan font-weight="700" fill="#F6AD55">tableau</tspan> instead of excel</text>
+    <g text-anchor="start" font-size="18" fill="#DCE8F0">
+      <rect x="58" y="482" width="30" height="20" rx="5" fill="#DCE8F0"/><text x="102" y="498">Used once</text>
+      <rect x="59" y="521" width="28" height="18" rx="5" fill="none" stroke="#DCE8F0" stroke-width="2.5"/><text x="102" y="536">Same four in every stage:</text>
+      <text x="102" y="560">add the stage name</text>
+      <text x="58" y="606">You start every step.</text>
+      <text x="58" y="632">No skill starts another.</text>
+    </g>
+  </g>
+</svg>
